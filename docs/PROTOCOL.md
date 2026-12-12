@@ -38,6 +38,7 @@ Use the project's existing icon delivery path. See [`icons/README.md`](../icons/
 
 When promoting a palette id (example: `my-brand`):
 
+- [ ] `node scripts/check-contrast.mjs` passes for light and dark
 - [ ] `:root` block copied to target `themes/my-brand.css` or inline `<style>`
 - [ ] `--dash-accent` / `--dash-accent-2` alias your `--brand-accent` roles
 - [ ] Register palette metadata in the design system that owns the running theme.

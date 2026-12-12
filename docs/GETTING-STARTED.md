@@ -10,16 +10,31 @@ The **repo root is the starter**. Keep project assets and configuration in the c
 npx --yes http-server -p 5191 -c-1 -o /preview.html .
 ```
 
-You can also open preview.html directly. Compare the cards, download a JSON file, and edit its light and dark tokens.
+You can also open preview.html directly. Compare the cards, download a JSON file, and edit its light and dark tokens. **Your tokens** at the bottom shows `tokens/brand-tokens.css`.
 
 ## Author, then copy
 
 1. Edit `tokens/brand-tokens.css`. Start with `--brand-accent`.
 2. Optional: mirror metadata in `palettes/example-palettes.json` and `profiles/default.json`.
-3. Copy the finished `:root` into your app (dashboard `themes/your-theme.css`, host tokens, etc.).
-4. Alias dashboard chrome: `--dash-accent: var(--brand-accent);`
-5. Icons: choose a library from the [icon guide](../icons/README.md).
-6. Law: [`PROTOCOL.md`](PROTOCOL.md) (copy-on-update).
+3. Check the colors: `node scripts/check-contrast.mjs`. Add a file name to check a downloaded JSON or another CSS file.
+4. Copy the files into your app: `node scripts/copy-to-project.mjs ../my-site/css`. You can also paste the blocks by hand (dashboard `themes/your-theme.css`, host tokens, etc.).
+5. Alias dashboard chrome: `--dash-accent: var(--brand-accent);`
+6. Icons: choose a library from the [icon guide](../icons/README.md).
+7. Law: [`PROTOCOL.md`](PROTOCOL.md) (copy-on-update).
+
+Use `data-theme="light"` on `<html>` for light mode. Leave it off for dark.
+
+### Keep a copy current
+
+```bash
+node scripts/copy-to-project.mjs ../my-site/css --check
+```
+
+This changes nothing. It says whether each copy is up to date, out of date, or edited in your project. Run the same command without `--check` to update. Copies you edited are kept unless you add `--force`.
+
+### Accessibility starter
+
+`tokens/accessibility.css` gives buttons and form fields a 44px minimum size, shows a clear outline for keyboard users, and turns off motion for people who ask their device to. The outline uses your `--primary` color.
 
 Dashboard paste example:
 
@@ -36,7 +51,10 @@ Dashboard paste example:
 ```
 theme-designer/                  ← public product = helper + this starter
 ├── preview.html                 ← local demo (tokens + default profile + icons)
-├── tokens/brand-tokens.css      ← start here — :root custom properties
+├── tokens/brand-tokens.css      ← start here: light and dark colors
+├── tokens/accessibility.css     ← tap size, keyboard focus, reduced motion
+├── scripts/check-contrast.mjs   ← are the colors readable?
+├── scripts/copy-to-project.mjs  ← copy, and check for outdated copies
 ├── palettes/example-palettes.json
 ├── profiles/default.json
 ├── icons/                       ← recommended icon libraries

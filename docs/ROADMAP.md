@@ -21,10 +21,19 @@ The published starter includes:
 - Public examples only; MIT; no private infra paths
 - **Layout:** repo root *is* the kit. No `kit/` / `theme-kit/` nest.
 
-### Phase 2 — Preview and copy tooling (later)
+### Phase 2 — Preview and copy tooling
+
+Shipped:
+
+- Light tokens that stay readable on light backgrounds
+- `tokens/accessibility.css` — 44px controls, visible keyboard focus, reduced motion
+- `scripts/check-contrast.mjs` — checks the tokens, the examples or any palette file
+- `scripts/copy-to-project.mjs` — copies the tokens and reports outdated or edited copies
+- **Your tokens** section and a contrast note on every card in `preview.html`
+
+Later:
 
 - **Richer previewer** — `preview.html` already shows swatches + icons; add sample dashboard chrome (collapse card, stat tile, accent button) without a build chain.
-- **`scripts/copy-to-project.mjs`** — optional helper that copies `tokens/` + `palettes/` into a target dashboard or static HTML folder with a dated comment header (`/* copied from theme-designer @ … */`).
 - **Example 6-color palettes schema** — formalize the `colors { cyan, purple, pink, indigo, blue, teal }` block, with validation notes in JSON Schema or a small lint script.
 
 ### Phase 3 — Curriculum (later)

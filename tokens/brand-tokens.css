@@ -59,13 +59,20 @@
   --heading: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-/* Light mode stub — extend or delete per product */
+/* Light mode: deeper versions of the same brand hues, so they stay readable.
+   Put data-theme="light" on <html>. Check yours: node scripts/check-contrast.mjs */
 [data-theme="light"] {
+  --brand-primary:     #be185d;
+  --brand-primary-rgb: 190, 24, 93;
+  --brand-secondary:   #b4430b;
+  --brand-accent:      #a21caf;
+  --brand-accent-2:    #b4430b;
   --brand-bg:    #fdf2f8;
   --brand-bg-2:  #fce7f3;
   --brand-text:  #4a1840;
-  --brand-dim:   #9d5b88;
-  --brand-glow:  rgba(244, 114, 182, 0.10);
+  --brand-dim:   #864a73;
+  --brand-glow:  rgba(190, 24, 93, 0.10);
+  --bright:      #2b0a25;
   --glass-surface:   rgba(255, 255, 255, 0.88);
   --glass-surface-2: rgba(255, 255, 255, 0.97);
   --glass-border:    rgba(190, 24, 93, 0.10);

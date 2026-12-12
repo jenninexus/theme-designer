@@ -4,6 +4,19 @@ const social = {
   twitch: ['Twitch', '#9146FF', '<path fill="currentColor" d="M4 2h18v13l-5 5h-4l-3 3H7v-3H3V6zm2 2v13h4v3l3-3h4l3-3V4zm6 3h2v6h-2zm4 0h2v6h-2z"/>']
 };
 
+const roles = ['text', 'primary', 'secondary', 'accent', 'support'];
+function showContrast(face) {
+  const style = getComputedStyle(face);
+  const color = role => style.getPropertyValue('--' + role).trim();
+  const ratios = roles.map(color).filter(value => /^#[0-9a-f]{6}$/i.test(value))
+    .map(value => contrastRatio(value, color('bg')));
+  const lowest = Math.min(...ratios);
+  const note = document.createElement('p');
+  note.className = 'ratio';
+  note.textContent = (lowest >= 4.5 ? '✓ Readable' : 'Needs more contrast') + ', lowest ' + lowest.toFixed(1) + ':1';
+  face.append(note);
+}
+
 const copy = [
   ['Digital craft', 'Interfaces with a precise point of view.'],
   ['Interface design', 'Clear ideas for everyday products.'],
@@ -48,4 +61,15 @@ for (const [index, example] of brandExamples.entries()) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   document.querySelector('#examples').append(item);
+  item.querySelectorAll('.face').forEach(showContrast);
 }
+
+const own = document.createElement('article');
+own.className = 'card';
+own.innerHTML = '<div class="faces">' + ['light', 'dark'].map(mode => `<div class="face" data-theme="${mode}">
+  <small>${mode === 'light' ? 'Light' : 'Dark'}</small>
+  <h3>Your brand</h3><strong>Secondary color</strong><p>Text on your background.</p>
+  <div class="actions"><span class="button">Main button</span></div>
+</div>`).join('') + '</div>';
+document.querySelector('#own').append(own);
+own.querySelectorAll('.face').forEach(showContrast);

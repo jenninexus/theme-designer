@@ -2,7 +2,7 @@
 
 | File | Owns |
 |------|------|
-| [GETTING-STARTED.md](GETTING-STARTED.md) | Clone path, folder map, dashboard paste |
+| [GETTING-STARTED.md](GETTING-STARTED.md) | Clone path, contrast check, copying into a project, folder map |
 | [PROTOCOL.md](PROTOCOL.md) | Copy-on-update, stack table, icon sets and portable runtime paths |
 | [ROADMAP.md](ROADMAP.md) | Starter roadmap |
 | [PRODUCT.md](PRODUCT.md) | Starter scope, product artwork and store placement |
